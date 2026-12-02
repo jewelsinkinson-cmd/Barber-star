@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barber Star — Barbero a domicilio en Barcelona</title>
+<meta name="description" content="Juan Estrella, barbero a domicilio en Barcelona. Cortes, degradados y barba en tu casa. Reserva online.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Barber Star — Barbero a domicilio en Barcelona">
+<meta property="og:description" content="Cortes, degradados y barba en tu casa. Reserva online.">
+<meta name="theme-color" content="#09090a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Michroma&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#09090a; --surface:#111214; --surface2:#17181b; --line:#26282c;
+    --text:#e8eaed; --muted:#8a8f96; --silver:#c3c7cc;
+    --chrome:linear-gradient(180deg,#ffffff 0%,#eef0f2 22%,#a9aeb5 44%,#3d4147 50%,#c9cdd2 56%,#ffffff 72%,#8e949b 100%);
+    --metal:linear-gradient(135deg,#f4f5f6 0%,#b9bdc3 35%,#6f747b 55%,#d7dade 75%,#9ea3a9 100%);
+    --display:'Michroma',sans-serif; --art:'Pirata One',serif; --sans:'Inter Tight',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:1.1;letter-spacing:.02em}
+  h2{font-size:clamp(1.8rem,4.2vw,3.2rem);margin:12px 0 48px}
+  h1,h2{font-family:var(--art);font-weight:400;text-transform:none;letter-spacing:0;line-height:.95}
+  h2{font-size:clamp(3rem,7vw,5.4rem)}
+  .line{-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  h1 .chrome,h2 .chrome,.logo.chrome{filter:drop-shadow(0 2px 0 rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(200,205,212,.18))}
+  .chrome{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .label{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px}
+  .label::before{content:"";width:28px;height:1px;background:var(--silver)}
+  section{padding:120px 0;border-top:1px solid var(--line)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 30px;font-family:var(--display);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--silver);background:transparent;transition:.25s}
+  .btn:hover{background:var(--text);color:var(--bg)}
+  .btn.metal{background:var(--metal);color:#0b0b0c;border-color:transparent;background-size:200% 200%}
+  .btn.metal:hover{background-position:100% 100%;color:#0b0b0c}
+  .btn:disabled{opacity:.35;pointer-events:none}
+
+  .ph{width:100%;height:100%;background:linear-gradient(160deg,#1b1c1f,#0d0d0f);display:flex;align-items:center;justify-content:center;color:#44474c;font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;border:1px solid var(--line)}
+
+  /* Nav */
+  nav{position:fixed;inset:0 0 auto;z-index:30;padding:20px 0;transition:.3s}
+  nav.scrolled{background:rgba(9,9,10,.9);backdrop-filter:blur(10px);padding:12px 0;border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .lstar{font-family:var(--sans);font-size:.72em;vertical-align:.12em}
+  .logo{font-family:var(--art);font-weight:400;font-size:1.9rem;letter-spacing:.02em;white-space:nowrap}
+  .links{display:flex;gap:32px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .links a:hover{color:var(--text)}
+  .right{display:flex;align-items:center;gap:14px}
+  .burger{display:none;background:none;border:0;font-size:1.4rem}
+
+  /* Hero */
+  .hero{min-height:100vh;position:relative;display:flex;align-items:flex-end;padding:140px 0 80px;overflow:hidden}
+  .hero .bg{position:absolute;inset:0}
+  .hero-fallback{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 78% 45%,#2a2d32 0%,#141518 45%,var(--bg) 75%)}
+  .hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 25%,rgba(9,9,10,.55) 60%,rgba(9,9,10,.3)),linear-gradient(to top,var(--bg),transparent 40%)}
+  .hero .wrap{position:relative;width:100%}
+  .hero h1{font-size:clamp(4rem,12vw,9.5rem);margin:18px 0 26px;line-height:.9}
+  .hero p{max-width:430px;color:#b5b9bf;font-size:1.08rem;margin-bottom:40px}
+  .hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+  .rule{height:1px;background:linear-gradient(90deg,transparent,var(--silver),transparent);opacity:.5}
+
+  /* Services */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .svc{background:var(--bg);padding:36px 30px;transition:.25s;position:relative}
+  .svc:hover{background:var(--surface)}
+  .svc:hover .price{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .svc .n{font-family:var(--display);font-size:.65rem;color:var(--muted)}
+  .svc h3{font-size:1.05rem;margin:18px 0 8px}
+  .svc p{color:var(--muted);font-size:.92rem;min-height:2.8em}
+  .svc .row{display:flex;justify-content:space-between;align-items:baseline;margin-top:24px}
+  .svc .price{font-family:var(--display);font-size:1.5rem}
+  .svc .dur{font-size:.75rem;letter-spacing:.12em;color:var(--muted)}
+
+  /* About */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .about .img{aspect-ratio:4/5;position:relative}
+  .about .img::before{content:"";position:absolute;inset:-1px;background:var(--metal);z-index:-1;transform:translate(14px,14px);opacity:.35}
+  .about p{color:var(--muted);margin-bottom:1.1em;font-size:1.05rem}
+  /* Gallery */
+  .gal{columns:3 260px;column-gap:12px}
+  .gal figure{break-inside:avoid;margin:0 0 12px;position:relative;overflow:hidden;cursor:zoom-in;border:1px solid var(--line)}
+  .gal figure img,.gal figure .ph{transition:transform .5s,filter .5s;filter:grayscale(1) contrast(1.05)}
+  .gal figure:hover img,.gal figure:hover .ph{transform:scale(1.04);filter:none}
+  .gal figure .ph{border:0}
+  .gal figure:nth-child(3n+1) .ph{aspect-ratio:4/5}.gal figure:nth-child(3n+2) .ph{aspect-ratio:1}.gal figure:nth-child(3n) .ph{aspect-ratio:3/4}
+  .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(transparent,rgba(0,0,0,.8));opacity:0;transition:.3s}
+  .gal figure:hover figcaption{opacity:1}
+  .lb{position:fixed;inset:0;z-index:50;background:rgba(5,5,6,.95);display:none;align-items:center;justify-content:center}
+  .lb.open{display:flex}
+  .lb-img{max-width:88vw;max-height:84vh;width:min(88vw,700px);aspect-ratio:4/5}
+  .lb-img img{object-fit:contain}
+  .lb button{position:absolute;background:none;border:0;font-size:2.4rem;color:var(--silver);padding:16px}
+  .lb-x{top:10px;right:14px;font-size:1.6rem!important}.lb-prev{left:6px}.lb-next{right:6px}
+
+  /* Booking */
+  .booking{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
+  .booking>*{min-width:0}
+  .step{background:var(--surface);border:1px solid var(--line);padding:30px;margin-bottom:16px}
+  .step h3{font-size:.78rem;letter-spacing:.2em;margin-bottom:20px;display:flex;gap:12px;align-items:center}
+  .step h3 span{display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;border:1px solid var(--silver);font-size:.65rem}
+  .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .opt{background:var(--bg);border:1px solid var(--line);padding:14px;text-align:left;transition:.2s}
+  .opt:hover{border-color:var(--muted)}
+  .opt.on{border-color:var(--silver);background:var(--surface2);box-shadow:inset 0 0 0 1px var(--silver)}
+  .opt b{display:block;font-weight:500;font-size:.92rem}
+  .opt small{color:var(--muted);font-size:.8rem}
+  .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+  .days .opt{flex:0 0 74px;text-align:center;padding:12px 6px}
+  .days .opt b{font-family:var(--display);font-size:1.1rem;margin:4px 0}
+  .days .opt small{text-transform:uppercase;letter-spacing:.1em;font-size:.68rem}
+  .times{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
+  .times .opt{text-align:center;padding:11px 0;font-size:.9rem}
+  .hint{color:var(--muted);font-size:.9rem}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .fields .full{grid-column:1/-1}
+  input,textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:14px;font:inherit;font-size:.95rem;outline:none;transition:.2s}
+  input:focus,textarea:focus{border-color:var(--silver)}
+  textarea{resize:vertical;min-height:80px}
+  .summary{position:sticky;top:100px;background:var(--surface);border:1px solid var(--line);padding:30px}
+  .summary::before{content:"";display:block;height:2px;background:var(--metal);margin:-30px -30px 26px}
+  .summary h3{font-size:.8rem;letter-spacing:.2em;margin-bottom:20px}
+  .summary dl{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;margin-bottom:24px;font-size:.92rem}
+  .summary dt{color:var(--muted)}
+  .summary dd{text-align:right}
+  .summary .total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:18px;margin-bottom:24px}
+  .summary .total b{font-family:var(--display);font-size:1.6rem;font-weight:400}
+  .summary .btn{width:100%}
+  .summary .note{font-size:.78rem;color:var(--muted);margin-top:14px;text-align:center}
+  .done{display:none;text-align:center;padding:20px 0}
+  .done.show{display:block}
+  .err{color:#e59a9a;font-size:.82rem;margin-top:10px;min-height:1em}
+
+  /* Info */
+  .info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+  .info>div{background:var(--bg);padding:38px 30px}
+  .info h3{font-size:.8rem;letter-spacing:.2em;margin-bottom:20px}
+  .info li{list-style:none;display:flex;justify-content:space-between;padding:7px 0;color:#b5b9bf;font-size:.95rem}
+  .info li span:last-child{color:var(--muted)}
+  .info p{color:#b5b9bf;line-height:1.9}
+  .info a.u{border-bottom:1px solid var(--muted)}
+
+  .mbar{display:none}
+  footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:.8rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  @media (max-width:960px){
+    .booking{grid-template-columns:1fr}
+    .summary{position:static}
+  }
+  @media (max-width:860px){
+    .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}
+    .links.open{display:flex}
+    .links a{padding:18px 24px;border-top:1px solid var(--line)}
+    .burger{display:block}
+    .nav-book{display:none}
+    .logo{font-size:1.6rem}
+    .svc-grid,.info,.about{grid-template-columns:1fr}
+    .about{gap:50px}
+    .gal{columns:2;column-gap:8px}.gal figure{margin-bottom:8px}
+    .opts{grid-template-columns:1fr 1fr}
+    .fields{grid-template-columns:1fr}
+    section{padding:80px 0}
+    .mbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:25;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(9,9,10,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);transition:transform .3s}
+    .mbar.hide{transform:translateY(110%)}
+    .mbar .btn{width:100%;padding:16px}
+    footer{padding-bottom:100px}
+    .hero{padding-bottom:110px}
+    .step{padding:22px 18px}
+    .times{grid-template-columns:repeat(4,1fr)}
+    input,textarea{font-size:16px} /* stops iOS zooming into fields */
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#" class="logo chrome">Barber <span class="lstar">★</span> Star</a>
+    <div class="links" id="links">
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#visit" data-i18n="nav.visit">Info</a>
+    </div>
+    <div class="right">
+      <a href="#book" class="btn metal nav-book" style="padding:10px 18px" data-i18n="nav.book">Book</a>
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="bg"><!-- Hero photo later: replace this div with <img src="images/hero.jpg" alt=""> --><div class="hero-fallback"></div></div>
+  <div class="wrap">
+    <div class="label" data-i18n="hero.label">Barber Studio · Barcelona</div>
+    <h1><span class="chrome line" data-i18n="hero.t1">Precision</span><br><span class="chrome line" data-i18n="hero.t2">is the style.</span></h1>
+    <p data-i18n="hero.sub">Sharp fades, clean lines and scissor work done properly. Book your chair online in under a minute.</p>
+    <div class="actions">
+      <a href="#book" class="btn metal" data-i18n="hero.cta">Book online</a>
+      <a href="#services" class="btn" data-i18n="hero.cta2">Prices</a>
+    </div>
+  </div>
+</header>
+
+<div class="rule"></div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="label" data-i18n="svc.label">Services</div>
+    <h2 class="chrome" data-i18n="svc.title">The menu</h2>
+    <div class="svc-grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="img"><img src="images/juan.jpg" alt="Juan Estrella, barbero" onerror="this.outerHTML='&lt;div class=&quot;ph&quot;&gt;Foto de Juan&lt;/div&gt;'"></div>
+    <div>
+      <div class="label" data-i18n="about.label">The barber</div>
+      <h2 class="chrome" style="margin-bottom:28px"><span data-i18n="about.t1">One chair.</span><br><span data-i18n="about.t2">Full focus.</span></h2>
+      <p data-i18n="about.p1">Placeholder bio — how he started cutting, where he trained and what he loves doing most.</p>
+      <p data-i18n="about.p2">Every appointment starts with a quick consultation, so you leave with a cut that suits you and grows out well.</p>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="label" data-i18n="work.label">Galería</div>
+    <h2 class="chrome" data-i18n="work.title">Galería</h2>
+    <div class="gal" id="gal"></div>
+    <div style="text-align:center;margin-top:40px">
+      <a class="btn" href="https://instagram.com/barberstar30" target="_blank" rel="noopener" data-i18n="work.ig">Más en Instagram</a>
+    </div>
+  </div>
+</section>
+
+<div class="lb" id="lb" aria-hidden="true">
+  <button class="lb-x" id="lbX" aria-label="Cerrar">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Anterior">‹</button>
+  <div class="lb-img" id="lbImg"></div>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Siguiente">›</button>
+</div>
+
+<section id="book">
+  <div class="wrap">
+    <div class="label" data-i18n="book.label">Appointments</div>
+    <h2 class="chrome"><span data-i18n="book.title">Book your</span> <span data-i18n="book.title2">chair</span></h2>
+
+    <div class="booking">
+      <div id="bookSteps">
+        <div class="step">
+          <h3><span>01</span><b data-i18n="book.s1" style="font-weight:400">Choose a service</b></h3>
+          <div class="opts" id="bkServices"></div>
+        </div>
+        <div class="step">
+          <h3><span>02</span><b data-i18n="book.s2" style="font-weight:400">Pick a day</b></h3>
+          <div class="days" id="bkDays"></div>
+        </div>
+        <div class="step">
+          <h3><span>03</span><b data-i18n="book.s3" style="font-weight:400">Pick a time</b></h3>
+          <div class="times" id="bkTimes"><p class="hint" data-i18n="book.pickDay">Select a day first.</p></div>
+        </div>
+        <div class="step">
+          <h3><span>04</span><b data-i18n="book.s4" style="font-weight:400">Your details</b></h3>
+          <div class="fields">
+            <input id="fName" autocomplete="name" data-i18n-ph="book.name" placeholder="Name">
+            <input id="fPhone" type="tel" autocomplete="tel" data-i18n-ph="book.phone" placeholder="Phone">
+            <input id="fAddr" class="full" autocomplete="street-address" data-i18n-ph="book.addr" placeholder="Address">
+            <textarea id="fNotes" class="full" data-i18n-ph="book.notes" placeholder="Anything I should know? (optional)"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <aside class="summary">
+        <div id="sumBody">
+          <h3 data-i18n="sum.title">Your booking</h3>
+          <dl>
+            <dt data-i18n="sum.service">Service</dt><dd id="sService">—</dd>
+            <dt data-i18n="sum.date">Date</dt><dd id="sDate">—</dd>
+            <dt data-i18n="sum.time">Time</dt><dd id="sTime">—</dd>
+          </dl>
+          <div class="total"><span data-i18n="sum.total">Total</span><b id="sTotal" class="chrome">€0</b></div>
+          <button class="btn metal" id="confirmBtn" data-i18n="sum.confirm">Confirm booking</button>
+          <p class="err" id="err"></p>
+          <p class="note" data-i18n="sum.note">Pay in the shop. Free cancellation up to 24h before.</p>
+        </div>
+        <div class="done" id="done">
+          <h3 class="chrome" style="font-size:1.1rem;margin-bottom:14px" data-i18n="done.title">Request sent</h3>
+          <p class="hint" data-i18n="done.body">Your booking opens in WhatsApp — hit send and you'll get a confirmation shortly.</p>
+          <button class="btn" style="margin-top:22px;width:100%" id="againBtn" data-i18n="done.again">New booking</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="label" data-i18n="visit.label">Info</div>
+    <h2 class="chrome" data-i18n="visit.title">How it works</h2>
+    <div class="info">
+      <div>
+        <h3 data-i18n="visit.hours">Hours</h3>
+        <ul>
+          <li><span data-i18n="day.wk">Mon – Fri</span><span>18:30 – 21:00</span></li>
+          <li><span data-i18n="day.we">Sat – Sun</span><span>12:00 – 19:00</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="visit.area">Where</h3>
+        <p data-i18n="visit.areaTxt">Home visits across Barcelona. I bring everything: clippers, cape, towels, and I leave the place clean.</p>
+      </div>
+      <div>
+        <h3 data-i18n="visit.pay">Payment</h3>
+        <p data-i18n="visit.payTxt">Cash, Bizum or bank transfer.</p>
+        <h3 data-i18n="visit.contact" style="margin-top:26px">Contact</h3>
+        <p><a class="u" href="https://wa.me/34631590712" target="_blank" rel="noopener">+34 631 59 07 12</a><br><a class="u" href="https://instagram.com/barberstar30" target="_blank" rel="noopener">@barberstar30</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="mbar" id="mbar"><a href="#book" class="btn metal" data-i18n="hero.cta">Book online</a></div>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Barber Star · Juan Estrella · Barcelona</span>
+    <span data-i18n="footer">Home visits by appointment</span>
+  </div>
+</footer>
+
+<script>
+/* ============ CONFIG — edit these ============ */
+const WHATSAPP = '34631590712';           // real number, country code, no +
+const SERVICES = [                         // key, price €, minutes
+  {k:'cut',   price:20, min:45},
+  {k:'combo', price:22, min:60},
+  {k:'beard', price:12, min:20},
+  {k:'brow',  price:5,  min:10},
+  {k:'kids',  price:15, min:30},
+];
+// Hours per weekday (0=Sun … 6=Sat) as [start, end] in "HH:MM". null = no bookings.
+// The last slot offered is one where the service finishes by the end time.
+const HOURS = {0:['12:00','19:00'],1:['18:30','21:00'],2:['18:30','21:00'],3:['18:30','21:00'],4:['18:30','21:00'],5:['18:30','21:00'],6:['12:00','19:00']};
+const toMin = h => { const [a,b]=h.split(':'); return +a*60 + +b; };
+const SLOT_MIN = 30, DAYS_AHEAD = 21;
+// Gallery: put photos in images/ and list them here, e.g. {src:'images/fade-1.jpg', alt:'Degradado'}.
+// While the list is empty, 9 placeholders show.
+const GALLERY = [];
+
+/* ============ TRANSLATIONS ============ */
+const T = {
+  es:{
+    'nav.services':'Servicios','nav.about':'Sobre mí','nav.work':'Galería','nav.visit':'Info','nav.book':'Reservar',
+    'hero.label':'Barbero a domicilio · Barcelona','hero.t1':'Cortes con style,','hero.t2':'Estrella.',
+    'hero.sub':'Degradados, cortes y barba en tu casa, a tu hora. Reserva en menos de un minuto.',
+    'hero.cta':'Reservar online','hero.cta2':'Precios',
+    'svc.label':'Servicios','svc.title':'La carta',
+    'svc.cut':'Corte','svc.cut.d':'Consulta, corte y peinado.',
+    'svc.combo':'Corte + barba','svc.combo.d':'El servicio completo: corte y barba.',
+    'svc.beard':'Barba','svc.beard.d':'Forma y perfilado.',
+    'svc.brow':'Cejas','svc.brow.d':'',
+    'svc.kids':'Niños','svc.kids.d':'Menores de 12. Con paciencia.',
+    'about.label':'El barbero','about.t1':'Tu casa.','about.t2':'Tu horario.',
+    'about.p1':'Soy Juan Estrella, barbero en Barcelona. Texto de ejemplo: cómo empezó y lo que más le gusta hacer.',
+    'about.p2':'Voy a donde estés con todo lo necesario. Sin esperas ni desplazamientos, solo un buen corte en casa.',
+    'work.label':'Trabajos recientes','work.title':'Galería','work.ig':'Más en Instagram',
+    'book.label':'Citas','book.title':'Reserva tu','book.title2':'silla',
+    'book.s1':'Elige un servicio','book.s2':'Elige un día','book.s3':'Elige una hora','book.s4':'Tus datos',
+    'book.pickDay':'Primero elige un día.','book.name':'Nombre','book.phone':'Teléfono','book.notes':'¿Algo que deba saber? (opcional)',
+    'sum.title':'Tu reserva','sum.service':'Servicio','sum.date':'Fecha','sum.time':'Hora','sum.total':'Total',
+    'sum.confirm':'Confirmar reserva','sum.note':'Pago en efectivo, Bizum o transferencia. Cancelación gratuita hasta 24h antes.',
+    'err.missing':'Elige servicio, día y hora, y añade tu nombre, teléfono y dirección.',
+    'done.title':'Solicitud enviada','done.body':'Tu reserva se abre en WhatsApp — pulsa enviar y recibirás la confirmación enseguida.','done.again':'Nueva reserva',
+    'visit.label':'Info','visit.title':'Cómo funciona','visit.hours':'Horario','visit.address':'Dirección','visit.contact':'Contacto','visit.maps':'Abrir en Maps',
+    'day.mon':'Lunes','day.tf':'Mar – Vie','day.sat':'Sábado','day.sun':'Domingo','closed':'Cerrado',
+    'footer':'A domicilio con cita previa',
+    'msg':'¡Hola Juan! Quiero reservar:\n• {service} (€{price})\n• {date} a las {time}\nNombre: {name}\nTeléfono: {phone}\nDirección: {addr}{notes}',
+    'msg.notes':'\nNotas: ',
+    'book.addr':'Dirección (calle, número, piso, puerta)',
+    'visit.area':'Dónde',
+    'visit.areaTxt':'A domicilio en Barcelona. Juan lleva todo lo necesario: máquinas, capa y todo lo necesario, y deja todo limpio.',
+    'visit.pay':'Pago',
+    'visit.payTxt':'Efectivo, Bizum o transferencia.',
+    'day.wk':'Lun – Vie',
+    'day.we':'Sáb – Dom',
+  }
+};
+
+/* ============ LANGUAGE ============ */
+const lang = 'es';
+const t = k => T[lang][k] ?? k;
+const locale = () => 'es-ES';
+
+function applyText(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>el.placeholder=t(el.dataset.i18nPh));
+  renderServices(); renderBkServices(); renderDays(); renderTimes(); renderSummary();
+  document.getElementById('err').textContent='';
+}
+
+/* ============ SERVICES GRID ============ */
+function renderServices(){
+  document.getElementById('svcGrid').innerHTML = SERVICES.map((s,i)=>`
+    <div class="svc"><span class="n">0${i+1}</span><h3>${t('svc.'+s.k)}</h3><p>${t('svc.'+s.k+'.d')}</p>
+    <div class="row"><span class="price">€${s.price}</span><span class="dur">${s.min} MIN</span></div></div>`).join('');
+}
+
+/* ============ BOOKING ============ */
+const st = {svc:null, date:null, time:null};
+const $ = id => document.getElementById(id);
+const sameDay = (a,b) => a && b && a.toDateString()===b.toDateString();
+
+function renderBkServices(){
+  $('bkServices').innerHTML = SERVICES.map(s=>`
+    <button class="opt ${st.svc===s.k?'on':''}" data-k="${s.k}"><b>${t('svc.'+s.k)}</b><small>€${s.price} · ${s.min} min</small></button>`).join('');
+  $('bkServices').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{st.svc=b.dataset.k; renderBkServices(); renderTimes(); renderSummary();});
+}
+
+function openDays(){
+  const out=[], d=new Date(); d.setHours(0,0,0,0);
+  for(let i=0;i<DAYS_AHEAD;i++){ const x=new Date(d); x.setDate(d.getDate()+i); if(HOURS[x.getDay()]) out.push(x); }
+  return out;
+}
+function renderDays(){
+  const wd = new Intl.DateTimeFormat(locale(),{weekday:'short'}), mo = new Intl.DateTimeFormat(locale(),{month:'short'});
+  $('bkDays').innerHTML = openDays().map((d,i)=>`
+    <button class="opt ${sameDay(st.date,d)?'on':''}" data-i="${i}"><small>${wd.format(d)}</small><b>${d.getDate()}</b><small>${mo.format(d)}</small></button>`).join('');
+  const days=openDays();
+  $('bkDays').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{st.date=days[+b.dataset.i]; st.time=null; renderDays(); renderTimes(); renderSummary(); if(innerWidth<860) $('bkTimes').scrollIntoView({behavior:'smooth',block:'center'});});
+}
+
+function renderTimes(){
+  if(!st.date){ $('bkTimes').innerHTML=`<p class="hint">${t('book.pickDay')}</p>`; return; }
+  const [open,close] = HOURS[st.date.getDay()].map(toMin);
+  const dur = (SERVICES.find(s=>s.k===st.svc)||{min:SLOT_MIN}).min;
+  const now = new Date(), slots=[];
+  for(let m=open; m+dur<=close; m+=SLOT_MIN){
+    const dt=new Date(st.date); dt.setHours(0,m,0,0);
+    if(dt>now) slots.push(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));
+  }
+  if(st.time && !slots.includes(st.time)) st.time=null;
+  $('bkTimes').innerHTML = slots.length ? slots.map(s=>`<button class="opt ${st.time===s?'on':''}">${s}</button>`).join('') : `<p class="hint">—</p>`;
+  $('bkTimes').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{st.time=b.textContent; renderTimes(); renderSummary();});
+}
+
+function fmtDate(d){ return new Intl.DateTimeFormat(locale(),{weekday:'long',day:'numeric',month:'long'}).format(d); }
+function renderSummary(){
+  const s = SERVICES.find(x=>x.k===st.svc);
+  $('sService').textContent = s ? t('svc.'+s.k) : '—';
+  $('sDate').textContent = st.date ? fmtDate(st.date) : '—';
+  $('sTime').textContent = st.time || '—';
+  $('sTotal').textContent = '€' + (s ? s.price : 0);
+}
+
+$('confirmBtn').onclick = () => {
+  const name=$('fName').value.trim(), phone=$('fPhone').value.trim(), addr=$('fAddr').value.trim(), notes=$('fNotes').value.trim();
+  const s = SERVICES.find(x=>x.k===st.svc);
+  if(!s || !st.date || !st.time || !name || !phone || !addr){ $('err').textContent=t('err.missing'); return; }
+  $('err').textContent='';
+  const msg = t('msg').replace('{service}',t('svc.'+s.k)).replace('{price}',s.price)
+    .replace('{date}',fmtDate(st.date)).replace('{time}',st.time)
+    .replace('{name}',name).replace('{phone}',phone).replace('{addr}',addr).replace('{notes}', notes ? t('msg.notes')+notes : '');
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
+  $('sumBody').style.display='none'; $('done').classList.add('show');
+};
+$('againBtn').onclick = () => {
+  Object.assign(st,{svc:null,date:null,time:null}); ['fName','fPhone','fAddr','fNotes'].forEach(i=>$(i).value='');
+  $('done').classList.remove('show'); $('sumBody').style.display='';
+  renderBkServices(); renderDays(); renderTimes(); renderSummary();
+};
+
+/* ============ GALLERY ============ */
+function renderGallery(){
+  const items = GALLERY.length ? GALLERY : Array.from({length:9},(_,i)=>({alt:'Foto '+(i+1)}));
+  $('gal').innerHTML = items.map((g,i)=>`<figure data-i="${i}">${g.src?`<img src="${g.src}" alt="${g.alt||''}" loading="lazy">`:`<div class="ph">${g.alt}</div>`}${g.alt?`<figcaption>${g.alt}</figcaption>`:''}</figure>`).join('');
+  let cur=0;
+  const show=i=>{cur=(i+items.length)%items.length; const g=items[cur];
+    $('lbImg').innerHTML = g.src?`<img src="${g.src}" alt="${g.alt||''}">`:`<div class="ph">${g.alt}</div>`;};
+  $('gal').querySelectorAll('figure').forEach(f=>f.onclick=()=>{show(+f.dataset.i); $('lb').classList.add('open'); document.body.style.overflow='hidden';});
+  const close=()=>{$('lb').classList.remove('open'); document.body.style.overflow='';};
+  $('lbX').onclick=close; $('lb').onclick=e=>{if(e.target.id==='lb')close();};
+  $('lbPrev').onclick=()=>show(cur-1); $('lbNext').onclick=()=>show(cur+1);
+  addEventListener('keydown',e=>{if(!$('lb').classList.contains('open'))return; if(e.key==='Escape')close(); if(e.key==='ArrowLeft')show(cur-1); if(e.key==='ArrowRight')show(cur+1);});
+}
+
+/* ============ NAV ============ */
+const nav=$('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+const links=$('links');
+$('burger').onclick=()=>links.classList.toggle('open');
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+$('yr').textContent=new Date().getFullYear();
+// hide mobile booking bar while the booking section is on screen
+new IntersectionObserver(([e])=>$('mbar').classList.toggle('hide',e.isIntersecting),{threshold:.05}).observe($('book'));
+
+applyText(); renderGallery();
+</script>
+</body>
+</html>
